@@ -1,7 +1,7 @@
 
 | Day  | Puzzle | Concepts  |
 | ---- | ------ | --------  |
-| Day 01  |   |   |
+| Day 01  | Dusty Shed  |   |
 | Day 02  |   |   |
 | Day 03  |   |   |
 | Day 04  |   |   |
