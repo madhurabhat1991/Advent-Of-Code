@@ -2,7 +2,7 @@
 | Day  | Puzzle | Concepts  |
 | ---- | ------ | --------  |
 | Day 01  | Dusty Shed  |   |
-| Day 02  |   |   |
+| Day 02  | Fulminating Farmland  |   |
 | Day 03  |   |   |
 | Day 04  |   |   |
 | Day 05  |   |   |
