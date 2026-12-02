@@ -36,7 +36,7 @@ namespace _2026.Day01
                 }
                 else
                 {
-                    dict.Add(num, value);
+                    dict.Add(num, 1);
                 }
             }
             return dict;
