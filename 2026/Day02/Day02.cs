@@ -11,19 +11,15 @@ namespace _2026.Day02
 
         public override long PartOne(List<Char> input)
         {
-            List<int> waypoints = Enumerable.Range(Indices.First().Value, Indices.Count).ToList();
+            long distance = 0;
             var currentIndex = Indices['r'];
             foreach (var next in input)
             {
-                var nextIndex = waypoints[Indices[next]];
-                if (nextIndex <= currentIndex)
-                {
-                    waypoints = waypoints.Select(x => x + Indices.Count).ToList();  // refresh values for next set
-                    nextIndex = waypoints[Indices[next]];
-                }
+                var nextIndex = Indices[next];
+                distance += (nextIndex <= currentIndex) ? (nextIndex - currentIndex + Indices.Count) : (nextIndex - currentIndex);
                 currentIndex = nextIndex;
             }
-            return currentIndex;
+            return distance;
         }
 
         public override long PartTwo(List<Char> input)
@@ -33,9 +29,9 @@ namespace _2026.Day02
             char current = 'r';
             while (occurrences.Count > 0)
             {
-                var next = NextClosestWaypoint(occurrences, current);
+                var next = NextFarthestWaypoint(occurrences, current);
                 var occurrence = occurrences[next];
-                var firstTrip = (Indices[next] - Indices[current]) <= 0 ? (Indices[next] - Indices[current] + Indices.Count) : Indices[next] - Indices[current];
+                var firstTrip = (Indices[next] <= Indices[current]) ? (Indices[next] - Indices[current] + Indices.Count) : Indices[next] - Indices[current];
                 var subsequentTrips = Indices.Count * (occurrence - 1);
                 distance += firstTrip + subsequentTrips;
                 occurrences.Remove(next);
@@ -71,7 +67,7 @@ namespace _2026.Day02
             return dict;
         }
 
-        private char NextClosestWaypoint(Dictionary<char, int> occurrences, char current)
+        private char NextFarthestWaypoint(Dictionary<char, int> occurrences, char current)
         {
             if (occurrences.ContainsKey(current))
             {
@@ -80,7 +76,7 @@ namespace _2026.Day02
             else
             {
                 var nextIndex = (Indices[current] - 1) < 0 ? (Indices[current] - 1 + Indices.Count) : (Indices[current] - 1);
-                return NextClosestWaypoint(occurrences, Indices.Where(x => x.Value == nextIndex).Select(x => x.Key).First());
+                return NextFarthestWaypoint(occurrences, Indices.Where(x => x.Value == nextIndex).Select(x => x.Key).First());
             }
         }
     }
