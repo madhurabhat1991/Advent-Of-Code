@@ -4,7 +4,7 @@
 | Day 01  | Dusty Shed  |   |
 | Day 02  | Fulminating Farmland  |   |
 | Day 03  | Foggy Forest  | 2-D array  |
-| Day 04  |   |   |
+| Day 04  | Perilous Pier  | String pattern  |
 | Day 05  |   |   |
 | Day 06  |   |   |
 | Day 07  |   |   |
