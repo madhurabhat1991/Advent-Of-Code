@@ -39,6 +39,16 @@ namespace Helpers
         }
 
         /// <summary>
+        /// Convert Decimal number to Octal Number
+        /// </summary>
+        /// <param name="dec"></param>
+        /// <returns></returns>
+        public static long DecimalToOctal(this long dec)
+        {
+            return long.Parse(Convert.ToString(dec, 8));
+        }
+
+        /// <summary>
         /// Convert each string in an array to int array
         /// </summary>
         /// <param name="input"></param>
