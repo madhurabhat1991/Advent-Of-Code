@@ -7,7 +7,7 @@
 | Day 04  | Perilous Pier  | String pattern  |
 | Day 05  | Rhythmic Factory  | Func, Queue  |
 | Day 06  | Obscured Airfield  | 2-D array  |
-| Day 07  |   |   |
+| Day 07  | Lava Flows  | Stack  |
 | Day 08  |   |   |
 | Day 09  |   |   |
 | Day 10  |   |   |
