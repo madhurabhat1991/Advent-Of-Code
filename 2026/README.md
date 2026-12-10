@@ -9,7 +9,7 @@
 | Day 06  | Obscured Airfield  | 2-D array  |
 | Day 07  | Lava Flows  | Stack  |
 | Day 08  | Word Pass  | String manipulation  |
-| Day 09  |   |   |
+| Day 09  | Peaceful Parlor  |   |
 | Day 10  |   |   |
 | Day 11  |   |   |
 | Day 12  |   |   |

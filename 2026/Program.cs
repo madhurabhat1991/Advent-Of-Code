@@ -6,8 +6,8 @@ namespace _2026
     {
         static void Main(string[] args)
         {
-            var challenge = new Day08.Day08();
-            var ex = "";
+            var challenge = new Day09.Day09();
+            var ex = "1";
 
             challenge.Main(ex);
         }

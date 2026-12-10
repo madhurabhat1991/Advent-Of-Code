@@ -28,7 +28,7 @@ Solving the puzzles of <a href='https://adventofcode.com/'>Advent of Code</a> us
 ## To-do
 
 - [ ] Complete all puzzles
-  - 2026 - Day 7 part 2, Day 8 part 2
+  - 2026 - Day 7 part 2, Day 8 part 2, Day 9
   - 2025 - Day 9 part 2 rework, Day 10 part 2
   - 2024 - Day 16 onwards
   - 2023 - Day 5 rework, 12, 17, 20, 21, 22, 23, 24, 25
