@@ -11,5 +11,5 @@
 | Day 08  | Word Pass  | String manipulation  |
 | Day 09  | Peaceful Parlor  |   |
 | Day 10  | Icy Expanse  | 2-D array  |
-| Day 11  |   |   |
+| Day 11  | Sprawling Warehouse  |   |
 | Day 12  |   |   |
