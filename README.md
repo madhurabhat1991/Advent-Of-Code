@@ -35,7 +35,7 @@ Solving the puzzles of <a href='https://adventofcode.com/'>Advent of Code</a> us
   - 2022 - Day 15 onwards
   - 2021 - Day 16, 17, 19, 20, 21, 22, 23, 24, 25
   - 2015 - 2020
-- [ ] Use Priority Queue in GridExtensions/Dijkstra instead of SortedSet
 - [ ] Common project for C# and Python per year
 - [ ] Unit tests for Helpers, puzzles
 - [x] Upgrade to .NET 10
+- [x] Use Priority Queue in GridExtensions/Dijkstra instead of SortedSet

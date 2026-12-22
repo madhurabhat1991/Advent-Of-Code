@@ -906,18 +906,17 @@ namespace Helpers
         {
             Dictionary<(int, int), (long, (int, int))> costs = new Dictionary<(int, int), (long, (int, int))>();
             HashSet<(int, int)> visited = new HashSet<(int, int)>();
-            SortedSet<(long, (int, int))> queue = new SortedSet<(long, (int, int))>();  // Need to use Priority Queue avail > .NET 6
+            // Priority queue with lazy deletion - a node may be enqueued multiple times, stale entries are skipped on dequeue
+            PriorityQueue<(int, int), long> queue = new PriorityQueue<(int, int), long>();
 
             // begin with start
-            queue.Add((0, start));
+            queue.Enqueue(start, 0);
             costs.Add(start, (0, start));
 
-            while (queue.Count > 0)
+            while (queue.TryDequeue(out var node, out var cost))
             {
-                // dequeue and visited
-                var node = queue.First().Item2;
-                queue.RemoveWhere(r => r.Item2 == node);
-                visited.Add(node);
+                // skip stale entries for nodes already settled
+                if (!visited.Add(node)) { continue; }
 
                 // get neighbors
                 var neighbors = input.GetNeighbors(node.Item1, node.Item2, false);
@@ -926,29 +925,13 @@ namespace Helpers
                     // if neighbor is not visited
                     if (!visited.Contains((neighbor.Item2, neighbor.Item3)))
                     {
-                        // add or update path cost
-                        long newCost = costs[node].Item1 + neighbor.Item1;
-                        (long, (int, int)) value;
-                        if (costs.TryGetValue((neighbor.Item2, neighbor.Item3), out value))
+                        // add or update path cost, enqueue only when cost improves
+                        long newCost = cost + neighbor.Item1;
+                        var key = (neighbor.Item2, neighbor.Item3);
+                        if (!costs.TryGetValue(key, out var existing) || newCost < existing.Item1)
                         {
-                            if (newCost < value.Item1)
-                            {
-                                value = (newCost, node);
-                            }
-                        }
-                        else
-                        {
-                            value = (newCost, node);
-                        }
-                        costs[(neighbor.Item2, neighbor.Item3)] = value;
-                        // update priority queue
-                        try
-                        {
-                            queue.RemoveWhere(r => r.Item2 == (neighbor.Item2, neighbor.Item3));
-                        }
-                        finally
-                        {
-                            queue.Add((value.Item1, (neighbor.Item2, neighbor.Item3)));
+                            costs[key] = (newCost, node);
+                            queue.Enqueue(key, newCost);
                         }
                     }
                 }
