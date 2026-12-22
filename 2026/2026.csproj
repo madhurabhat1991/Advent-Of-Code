@@ -23,7 +23,8 @@
     <None Remove="Day05\input.txt" />
     <None Remove="Day06\example.txt" />
     <None Remove="Day06\input.txt" />
-    <None Remove="Day07\example.txt" />
+    <None Remove="Day07\example1.txt" />
+    <None Remove="Day07\example2.txt" />
     <None Remove="Day07\input.txt" />
     <None Remove="Day08\example.txt" />
     <None Remove="Day08\input.txt" />
@@ -76,7 +77,10 @@
     <Content Include="Day06\input.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Day07\example.txt">
+    <Content Include="Day07\example2.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Day07\example1.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Day07\input.txt">

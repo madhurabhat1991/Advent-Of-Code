@@ -6,10 +6,10 @@ namespace _2026
     {
         static void Main(string[] args)
         {
-            var challenge = new Day11.Day11();
-            var ex = "";
+            var challenge = new Day07.Day07();
+            var ex = "2";
 
-            challenge.Main(ex);
+            challenge.Main(ex, skipPart1: true);
         }
     }
 }

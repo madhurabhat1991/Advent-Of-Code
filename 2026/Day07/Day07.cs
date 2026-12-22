@@ -12,6 +12,7 @@ namespace _2026.Day07
 
         public override string PartOne(Dictionary<string, List<(string, string, string)>> input)
         {
+            // use example1.txt for part 1
             string result = "";
             string name = "SHOVEL";
             Dictionary<string, string> knowns = new Dictionary<string, string>();
@@ -93,10 +94,12 @@ namespace _2026.Day07
 
         public override string PartTwo(Dictionary<string, List<(string, string, string)>> input)
         {
-            // skip example for Part 2
+            // use example2.txt for part 2, skip part 1 - no given example from AOC website for finding X = expect 0,0
             // tried with Part 1 code and did not work - a) changing the name to X. b) find SHOVEL, gather knowns, find X using knowns
             // there are instructions which cannot be derived left to right
             // also need to solve for the unknown variables on the right using linear equation
+            string result = "";
+            string name = "X";
             throw new NotImplementedException();
         }
 
