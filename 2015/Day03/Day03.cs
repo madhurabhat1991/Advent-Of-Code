@@ -5,23 +5,51 @@ using Template;
 
 namespace _2015.Day03
 {
-    public class Day03 : Day<List<long>, long, long>
+    public class Day03 : Day<string, long, long>
     {
         public override string DayNumber { get { return "03"; } }
 
-        public override long PartOne(List<long> input)
+        public override long PartOne(string input)
         {
-            throw new NotImplementedException();
+            (int, int) house = (0, 0);
+            HashSet<(int, int)> visited = new HashSet<(int, int)>() { house };
+            foreach (var direction in input)
+            {
+                house = Move(house, direction);
+                visited.Add(house);
+            }
+            return visited.Count;
         }
 
-        public override long PartTwo(List<long> input)
+        public override long PartTwo(string input)
         {
-            throw new NotImplementedException();
+            (int, int) santa = (0, 0), robot = (0, 0);
+            HashSet<(int, int)> visited = new HashSet<(int, int)>() { santa };
+            for (int s = 0, r = 1; s < input.Length; s += 2, r += 2)
+            {
+                santa = Move(santa, input[s]);
+                visited.Add(santa);
+                if (r < input.Length)   // handles odd length, one move left for santa
+                {
+                    robot = Move(robot, input[r]);
+                    visited.Add(robot);
+                }
+            }
+            return visited.Count;
         }
 
-        public override List<long> ProcessInput(string[] input)
+        public override string ProcessInput(string[] input)
         {
-            throw new NotImplementedException();
+            return input[0];
         }
+
+        private static (int, int) Move((int row, int col) now, char direction) => direction switch
+        {
+            '^' => (now.row - 1, now.col),
+            'v' => (now.row + 1, now.col),
+            '>' => (now.row, now.col + 1),
+            '<' => (now.row, now.col - 1),
+            _ => throw new InvalidDataException("Direction not found!")
+        };
     }
 }
