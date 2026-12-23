@@ -1,27 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using Template;
 
 namespace _2015.Day04
 {
-    public class Day04 : Day<List<long>, long, long>
+    public class Day04 : Day<string, long, long>
     {
         public override string DayNumber { get { return "04"; } }
 
-        public override long PartOne(List<long> input)
+        public override long PartOne(string input)
         {
-            throw new NotImplementedException();
+            for (int number = 0; ; number++)
+            {
+                string hash = MD5Hash($"{input}{number}");
+                if (hash.StartsWith("00000", StringComparison.Ordinal)) { return number; }
+            }
         }
 
-        public override long PartTwo(List<long> input)
+        public override long PartTwo(string input)
         {
-            throw new NotImplementedException();
+            for (int number = 0; ; number++)
+            {
+                string hash = MD5Hash($"{input}{number}");
+                if (hash.StartsWith("000000", StringComparison.Ordinal)) { return number; }
+            }
         }
 
-        public override List<long> ProcessInput(string[] input)
+        public override string ProcessInput(string[] input)
         {
-            throw new NotImplementedException();
+            return input[0];
+        }
+
+        private string MD5Hash(string input)
+        {
+            byte[] inputBytes = Encoding.UTF8.GetBytes(input);
+            byte[] hashBytes = MD5.HashData(inputBytes);
+            return Convert.ToHexString(hashBytes);
         }
     }
 }
