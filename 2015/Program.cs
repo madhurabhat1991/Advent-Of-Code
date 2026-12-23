@@ -6,7 +6,7 @@ namespace _2015
     {
         static void Main(string[] args)
         {
-            var challenge = new Day05.Day05();
+            var challenge = new Day06.Day06();
             var ex = "2";
 
             challenge.Main(ex, skipPart1: true);

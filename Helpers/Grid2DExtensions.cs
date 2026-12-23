@@ -401,6 +401,20 @@ namespace Helpers
         }
 
         /// <summary>
+        /// Get the count of all cells equal to given value
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="input"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static long CountCellsEqualToValue<T>(this T[,] input, T value)
+        {
+            long count = 0;
+            foreach (var cell in input) if (EqualityComparer<T>.Default.Equals(cell, value)) count++;
+            return count;
+        }
+
+        /// <summary>
         /// Get all cells equal to given value
         /// </summary>
         /// <param name="input"></param>
@@ -526,6 +540,27 @@ namespace Helpers
             foreach (var cell in cells)
             {
                 input[cell.Item1, cell.Item2] = value;
+            }
+            return input;
+        }
+
+        /// <summary>
+        /// Set given cells of grid by given value
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="input"></param>
+        /// <param name="start">(Start row, Start column)</param>
+        /// <param name="end">(End row, End column)</param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static T[,] SetCellsToValue<T>(this T[,] input, (int r, int c) start, (int r, int c) end, T value)
+        {
+            for (int row = start.r; row <= end.r; row++)
+            {
+                for (int col = start.c; col <= end.c; col++)
+                {
+                    input[row, col] = value;
+                }
             }
             return input;
         }
