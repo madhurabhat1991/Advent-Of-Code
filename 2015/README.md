@@ -7,7 +7,7 @@
 | Day 04  | The Ideal Stocking Stuffer  | MD5, Hex  |
 | Day 05  | Doesn't He Have Intern-Elves For This?  | HashSet, String pattern  |
 | Day 06  | Probably a Fire Hazard  | 2-D array  |
-| Day 07  | Some Assembly Required  |   |
+| Day 07  | Some Assembly Required  | Depth First Search, Memoization, Stack, Dictionary, Bitwise ops  |
 | Day 08  | Matchsticks  |   |
 | Day 09  | All in a Single Night  |   |
 | Day 10  | Elves Look, Elves Say  |   |

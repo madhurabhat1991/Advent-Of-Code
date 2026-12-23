@@ -1,0 +1,11 @@
+123 -> x
+456 -> y
+x AND y -> d
+x OR y -> e
+b LSHIFT 2 -> f
+y RSHIFT 2 -> g
+NOT x -> h
+NOT y -> i
+NOT f -> j
+j -> a
+111 -> b
