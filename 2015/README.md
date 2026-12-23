@@ -5,7 +5,7 @@
 | Day 02  | I Was Told There Would Be No Math  |   |
 | Day 03  | Perfectly Spherical Houses in a Vacuum  | HashSet, Switch expression  |
 | Day 04  | The Ideal Stocking Stuffer  | MD5, Hex  |
-| Day 05  | Doesn't He Have Intern-Elves For This?  |   |
+| Day 05  | Doesn't He Have Intern-Elves For This?  | HashSet, String pattern  |
 | Day 06  | Probably a Fire Hazard  |   |
 | Day 07  | Some Assembly Required  |   |
 | Day 08  | Matchsticks  |   |
