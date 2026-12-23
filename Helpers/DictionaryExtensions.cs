@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace Helpers
 {
@@ -40,7 +38,7 @@ namespace Helpers
         /// <param name="value"></param>
         public static void IncrementValue<T1>(this Dictionary<T1, long> input, long value)
         {
-            foreach (var k in input.Keys.ToList()) { input[k] += 2; }
+            foreach (var k in input.Keys.ToList()) { input[k] += value; }
         }
 
         /// <summary>

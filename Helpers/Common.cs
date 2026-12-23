@@ -30,43 +30,6 @@ namespace Helpers
             Serializer.Serialize(stream, source);
             stream.Seek(0, SeekOrigin.Begin);
             return Serializer.Deserialize<T>(stream);
-
-            #region deprecated
-            // DataContractSerializer - does not support multi-dimensional arrays
-            //var formatter = new DataContractSerializer(typeof(T));
-            //using (var stream = new MemoryStream())
-            //{
-            //    formatter.WriteObject(stream, source);
-            //    stream.Seek(0, SeekOrigin.Begin);
-            //    return (T)formatter.ReadObject(stream);
-            //}
-
-            // XmlSerializer - correct output but slow 14037 ms vs 71 ms
-            //var serailizer = new XmlSerializer(typeof(T));
-            //String sb = "path.xml";
-            //using (StreamWriter writer = new StreamWriter(sb))
-            //{
-            //    serailizer.Serialize(writer, source);
-            //}
-            //using (StreamReader reader = new StreamReader(sb))
-            //{
-            //    return (T)serailizer.Deserialize(reader);
-            //}
-
-            // JsonSerializer - produces wrong output
-            //var resultBytes = JsonSerializer.Serialize(source);
-            //var data = JsonSerializer.Deserialize<T>(resultBytes);
-            //return data;
-
-            // BinaryFormatter - obsolete in .NET 8
-            //IFormatter formatter = new BinaryFormatter();
-            //using (var stream = new MemoryStream())
-            //{
-            //    formatter.Serialize(stream, source);
-            //    stream.Seek(0, SeekOrigin.Begin);
-            //    return (T)formatter.Deserialize(stream);
-            //}
-            #endregion
         }
 
         /// <summary>

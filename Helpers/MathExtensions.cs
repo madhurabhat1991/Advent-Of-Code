@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace Helpers
 {
     public static class MathExtensions
     {
+        #region Number Theory
+
         /// <summary>
         /// Find GCD of 2 numbers
         /// </summary>
@@ -60,6 +61,10 @@ namespace Helpers
             return lcm;
         }
 
+        #endregion
+
+        #region Geometry
+
         /// <summary>
         /// Calculate Taxicab geometry or Manhattan distance
         /// https://en.wikipedia.org/wiki/Taxicab_geometry
@@ -113,11 +118,13 @@ namespace Helpers
         /// A = i + (b/2) - 1
         /// </summary>
         /// <param name="inside"></param>
-        /// <param name="boundry"></param>
+        /// <param name="boundary"></param>
         /// <returns></returns>
-        public static long PicksTheorem(long inside, long boundry)
+        public static long PicksTheorem(long inside, long boundary)
         {
-            return inside + (boundry / 2) - 1;
+            return inside + (boundary / 2) - 1;
         }
+
+        #endregion
     }
 }

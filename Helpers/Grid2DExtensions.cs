@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Linq;
 
 namespace Helpers
 {
     public static class Grid2DExtensions
     {
+        #region Create / Convert
+
         /// <summary>
         /// Create 2D array using array of rows
         /// </summary>
@@ -44,22 +45,6 @@ namespace Helpers
         }
 
         /// <summary>
-        /// Flatten 2D array to a string
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public static String FlattenGrid2D<T>(this T[,] input)
-        {
-            string result = "";
-            foreach (var s in input.Cast<T>())
-            {
-                result += s;
-            }
-            return result;
-        }
-
-        /// <summary>
         /// Convert Char 2D array to Int 2D array
         /// </summary>
         /// <param name="input"></param>
@@ -75,6 +60,22 @@ namespace Helpers
                 }
             }
             return array;
+        }
+
+        /// <summary>
+        /// Flatten 2D array to a string
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public static String FlattenGrid2D<T>(this T[,] input)
+        {
+            string result = "";
+            foreach (var s in input.Cast<T>())
+            {
+                result += s;
+            }
+            return result;
         }
 
         /// <summary>
@@ -105,6 +106,10 @@ namespace Helpers
             }
             return (rows, cols);
         }
+
+        #endregion
+
+        #region Resize
 
         /// <summary>
         /// Add given number of rows to top of the grid
@@ -185,6 +190,10 @@ namespace Helpers
             }
             return array;
         }
+
+        #endregion
+
+        #region Navigation
 
         /// <summary>
         /// Get top cell of a cell
@@ -316,49 +325,49 @@ namespace Helpers
             if (row > 0)
             {
                 neighbor = input.GetTopCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // top right
             if (includeDiagonal && row > 0 && col < input.GetLength(1) - 1)
             {
                 neighbor = input.GetTopRightCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // right
             if (col < input.GetLength(1) - 1)
             {
                 neighbor = input.GetRightCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // bottom right
             if (includeDiagonal && row < input.GetLength(0) - 1 && col < input.GetLength(1) - 1)
             {
                 neighbor = input.GetBottomRightCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // bottom
             if (row < input.GetLength(0) - 1)
             {
                 neighbor = input.GetBottomCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // bottom left
             if (includeDiagonal && row < input.GetLength(0) - 1 && col > 0)
             {
                 neighbor = input.GetBottomLeftCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // left
             if (col > 0)
             {
                 neighbor = input.GetLeftCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
             // top left
             if (includeDiagonal && row > 0 && col > 0)
             {
                 neighbor = input.GetTopLeftCell(row, col);
-                neighbors.Add((neighbor.Item1, neighbor.Item2, neighbor.Item3));
+                neighbors.Add(neighbor);
             }
 
             return neighbors;
@@ -399,6 +408,10 @@ namespace Helpers
             }
             return neighbors;
         }
+
+        #endregion
+
+        #region Query
 
         /// <summary>
         /// Get the count of all cells equal to given value
@@ -510,6 +523,10 @@ namespace Helpers
             return cells;
         }
 
+        #endregion
+
+        #region Modify
+
         /// <summary>
         /// Set given cells of grid by given value
         /// </summary>
@@ -620,30 +637,12 @@ namespace Helpers
         }
 
         /// <summary>
-        /// Print the grid content
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="input"></param>
-        public static void Print<T>(this T[,] input, bool tab = true)
-        {
-            for (int row = 0; row < input.GetLength(0); row++)
-            {
-                for (int col = 0; col < input.GetLength(1); col++)
-                {
-                    Console.Write(input[row, col] + (tab ? "\t" : ""));
-                }
-                Console.WriteLine("");
-            }
-            Console.WriteLine("");
-        }
-
-        /// <summary>
         /// Mark the grid by given mark positions and character
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="input">List<(x, y)></param>
         /// <param name="mark"></param>
-        /// <param name="mark">unmark</param>
+        /// <param name="unmark">value for all other cells</param>
         /// <returns></returns>
         public static T[,] MarkGrid<T>(this List<(int, int)> input, T mark, T unmark)
         {
@@ -671,7 +670,7 @@ namespace Helpers
         /// <typeparam name="T"></typeparam>
         /// <param name="positions">List<(x, y)></param>
         /// <param name="mark"></param>
-        /// <param name="mark">unmark</param>
+        /// <param name="unmark">value for all other cells</param>
         /// <returns></returns>
         public static void MarkGrid<T>(this T[,] input, List<(int, int)> positions, T mark, T unmark)
         {
@@ -696,8 +695,8 @@ namespace Helpers
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="input"></param>
-        /// <param name="mark"></param>
         /// <param name="match"></param>
+        /// <param name="mark"></param>
         /// <returns></returns>
         public static T[,] MarkGrid<T>(this T[,] input, T match, T mark)
         {
@@ -732,6 +731,32 @@ namespace Helpers
             }
             return input;
         }
+
+        #endregion
+
+        #region Display
+
+        /// <summary>
+        /// Print the grid content
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="input"></param>
+        public static void Print<T>(this T[,] input, bool tab = true)
+        {
+            for (int row = 0; row < input.GetLength(0); row++)
+            {
+                for (int col = 0; col < input.GetLength(1); col++)
+                {
+                    Console.Write(input[row, col] + (tab ? "\t" : ""));
+                }
+                Console.WriteLine("");
+            }
+            Console.WriteLine("");
+        }
+
+        #endregion
+
+        #region WordSearch
 
         /// <summary>
         /// Search for the word from a given cell to top (vertically upwards)
@@ -931,6 +956,10 @@ namespace Helpers
             return sum;
         }
 
+        #endregion
+
+        #region Pathfinder
+
         /// <summary>
         /// Using Dijkstra's algorithm find the shortest distance between start and every node in graph
         /// </summary>
@@ -973,5 +1002,7 @@ namespace Helpers
             }
             return costs;
         }
+
+        #endregion
     }
 }
